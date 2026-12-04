@@ -1,0 +1,2662 @@
+{
+"egysegek": {
+"a4": {
+"hu": "A4-es lap",
+"en": "A4 sheets",
+"dim": {
+"h": 0.297,
+"m": 0.297,
+"s": 0.005
+},
+"mhu": "80 g/m²-es papír",
+"men": "80 gsm paper"
+},
+"ceruza": {
+"hu": "ceruza",
+"en": "pencils",
+"dim": {
+"h": 0.18
+},
+"mhu": "új grafitceruza",
+"men": "new pencil"
+},
+"gyufa": {
+"hu": "gyufaszál",
+"en": "matchsticks",
+"dim": {
+"h": 0.047
+},
+"mhu": "",
+"men": ""
+},
+"banan": {
+"hu": "banán",
+"en": "bananas",
+"dim": {
+"h": 0.19,
+"s": 0.12
+},
+"mhu": "közepes",
+"men": "medium"
+},
+"pizza": {
+"hu": "pizza",
+"en": "pizzas",
+"dim": {
+"h": 0.32
+},
+"mhu": "32 cm-es",
+"men": "32 cm"
+},
+"bakelit": {
+"hu": "bakelitlemez",
+"en": "vinyl records",
+"dim": {
+"h": 0.305
+},
+"mhu": "nagylemez",
+"men": "LP"
+},
+"lego": {
+"hu": "LEGO-kocka",
+"en": "LEGO bricks",
+"dim": {
+"h": 0.032,
+"m": 0.0096,
+"s": 0.0023
+},
+"mhu": "2×4-es",
+"men": "2×4"
+},
+"rizs": {
+"hu": "rizsszem",
+"en": "grains of rice",
+"dim": {
+"h": 0.006,
+"s": 2.5e-05
+},
+"mhu": "hosszú szemű",
+"men": "long grain"
+},
+"szazas": {
+"hu": "százforintos",
+"en": "100-forint coins",
+"dim": {
+"h": 0.0238,
+"s": 0.008
+},
+"mhu": "",
+"men": ""
+},
+"telefon": {
+"hu": "okostelefon",
+"en": "smartphones",
+"dim": {
+"h": 0.15,
+"s": 0.19
+},
+"mhu": "",
+"men": ""
+},
+"teniszuto": {
+"hu": "teniszütő",
+"en": "tennis rackets",
+"dim": {
+"h": 0.685
+},
+"mhu": "",
+"men": ""
+},
+"bicikli": {
+"hu": "bicikli",
+"en": "bicycles",
+"dim": {
+"h": 1.75,
+"s": 13
+},
+"mhu": "felnőtt",
+"men": "adult"
+},
+"agy": {
+"hu": "franciaágy",
+"en": "double beds",
+"dim": {
+"h": 2.0
+},
+"mhu": "",
+"men": ""
+},
+"auto": {
+"hu": "személyautó",
+"en": "cars",
+"dim": {
+"h": 4.5,
+"m": 1.5,
+"s": 1300
+},
+"mhu": "középkategóriás",
+"men": "mid-size"
+},
+"busz": {
+"hu": "városi busz",
+"en": "city buses",
+"dim": {
+"h": 12.0,
+"m": 3.0,
+"s": 11000
+},
+"mhu": "12 méteres, üresen",
+"men": "12 m, empty"
+},
+"emeletes": {
+"hu": "emeletes busz",
+"en": "double-decker buses",
+"dim": {
+"m": 4.4
+},
+"mhu": "londoni",
+"men": "London"
+},
+"villamos": {
+"hu": "Combino villamos",
+"en": "Combino trams",
+"dim": {
+"h": 54.0
+},
+"mhu": "budapesti, 6 részes",
+"men": "Budapest, 6 sections"
+},
+"kontener": {
+"hu": "konténer",
+"en": "shipping containers",
+"dim": {
+"h": 12.19,
+"m": 2.59,
+"s": 3750
+},
+"mhu": "40 lábas, üres",
+"men": "40 ft, empty"
+},
+"vagon": {
+"hu": "vasúti kocsi",
+"en": "railway coaches",
+"dim": {
+"h": 26.4
+},
+"mhu": "személykocsi",
+"men": "passenger coach"
+},
+"teniszpalya": {
+"hu": "teniszpálya",
+"en": "tennis courts",
+"dim": {
+"h": 23.77
+},
+"mhu": "hossza",
+"men": "length"
+},
+"kosarpalya": {
+"hu": "kosárlabdapálya",
+"en": "basketball courts",
+"dim": {
+"h": 28.0
+},
+"mhu": "hossza",
+"men": "length"
+},
+"medence": {
+"hu": "olimpiai medence",
+"en": "Olympic pools",
+"dim": {
+"h": 50.0
+},
+"mhu": "hossza",
+"men": "length"
+},
+"focipalya": {
+"hu": "focipálya",
+"en": "football pitches",
+"dim": {
+"h": 105.0
+},
+"mhu": "hossza",
+"men": "length"
+},
+"focikapu": {
+"hu": "focikapu",
+"en": "football goals",
+"dim": {
+"h": 7.32,
+"m": 2.44
+},
+"mhu": "",
+"men": ""
+},
+"lanchid": {
+"hu": "Lánchíd",
+"en": "Chain Bridges",
+"dim": {
+"h": 375.0
+},
+"mhu": "Budapest",
+"men": "Budapest"
+},
+"teniszlabda": {
+"hu": "teniszlabda",
+"en": "tennis balls",
+"dim": {
+"m": 0.067,
+"s": 0.058
+},
+"mhu": "",
+"men": ""
+},
+"focilabda": {
+"hu": "focilabda",
+"en": "footballs",
+"dim": {
+"m": 0.22,
+"s": 0.43
+},
+"mhu": "5-ös méret",
+"men": "size 5"
+},
+"kosarlabda": {
+"hu": "kosárlabda",
+"en": "basketballs",
+"dim": {
+"m": 0.24,
+"s": 0.62
+},
+"mhu": "7-es méret",
+"men": "size 7"
+},
+"golflabda": {
+"hu": "golflabda",
+"en": "golf balls",
+"dim": {
+"m": 0.0427,
+"s": 0.0459
+},
+"mhu": "",
+"men": ""
+},
+"pingpong": {
+"hu": "pingponglabda",
+"en": "ping-pong balls",
+"dim": {
+"m": 0.04,
+"s": 0.0027
+},
+"mhu": "",
+"men": ""
+},
+"bowling": {
+"hu": "bowlinggolyó",
+"en": "bowling balls",
+"dim": {
+"s": 7.26
+},
+"mhu": "a legnehezebb",
+"men": "heaviest"
+},
+"tegla": {
+"hu": "tégla",
+"en": "bricks",
+"dim": {
+"h": 0.25,
+"m": 0.065,
+"s": 3.3
+},
+"mhu": "kisméretű, fektetve",
+"men": "standard, lying flat"
+},
+"rubik": {
+"hu": "Rubik-kocka",
+"en": "Rubik's Cubes",
+"dim": {
+"m": 0.057,
+"h": 0.057,
+"s": 0.1
+},
+"mhu": "",
+"men": ""
+},
+"palack": {
+"hu": "másfél literes palack",
+"en": "1.5-litre bottles",
+"dim": {
+"m": 0.32,
+"s": 1.53
+},
+"mhu": "vízzel tele",
+"men": "full of water"
+},
+"huto": {
+"hu": "hűtőszekrény",
+"en": "fridges",
+"dim": {
+"m": 1.85,
+"s": 65
+},
+"mhu": "kombinált",
+"men": "fridge-freezer"
+},
+"ajto": {
+"hu": "szobaajtó",
+"en": "doors",
+"dim": {
+"m": 2.0
+},
+"mhu": "",
+"men": ""
+},
+"emelet": {
+"hu": "panelházi emelet",
+"en": "storeys",
+"dim": {
+"m": 2.8
+},
+"mhu": "",
+"men": ""
+},
+"kosargyuru": {
+"hu": "kosárgyűrű",
+"en": "basketball hoops",
+"dim": {
+"m": 3.05
+},
+"mhu": "magassága",
+"men": "height"
+},
+"ember": {
+"hu": "felnőtt ember",
+"en": "adults",
+"dim": {
+"m": 1.7,
+"s": 75
+},
+"mhu": "átlagos",
+"men": "average"
+},
+"zsiraf": {
+"hu": "zsiráf",
+"en": "giraffes",
+"dim": {
+"m": 5.0,
+"s": 1200
+},
+"mhu": "kifejlett hím",
+"men": "adult male"
+},
+"eiffel": {
+"hu": "Eiffel-torony",
+"en": "Eiffel Towers",
+"dim": {
+"m": 330.0,
+"s": 10100000
+},
+"mhu": "",
+"men": ""
+},
+"kheopsz": {
+"hu": "Kheopsz-piramis",
+"en": "Great Pyramids",
+"dim": {
+"m": 139.0
+},
+"mhu": "mai magassága",
+"men": "present height"
+},
+"puli": {
+"hu": "puli",
+"en": "Puli dogs",
+"dim": {
+"m": 0.42,
+"s": 13
+},
+"mhu": "marmagasság",
+"men": "at the shoulder"
+},
+"cukor": {
+"hu": "kilós zacskó cukor",
+"en": "1 kg bags of sugar",
+"dim": {
+"s": 1.0
+},
+"mhu": "",
+"men": ""
+},
+"vodor": {
+"hu": "vödör víz",
+"en": "buckets of water",
+"dim": {
+"s": 10.0
+},
+"mhu": "10 literes",
+"men": "10 litres"
+},
+"cement": {
+"hu": "zsák cement",
+"en": "sacks of cement",
+"dim": {
+"s": 25.0
+},
+"mhu": "",
+"men": ""
+},
+"tojas": {
+"hu": "tyúktojás",
+"en": "hen's eggs",
+"dim": {
+"s": 0.058,
+"h": 0.057
+},
+"mhu": "M-es",
+"men": "medium"
+},
+"dinnye": {
+"hu": "görögdinnye",
+"en": "watermelons",
+"dim": {
+"s": 6.0
+},
+"mhu": "átlagos",
+"men": "average"
+},
+"tyuk": {
+"hu": "tyúk",
+"en": "hens",
+"dim": {
+"s": 2.0
+},
+"mhu": "",
+"men": ""
+},
+"macska": {
+"hu": "házimacska",
+"en": "house cats",
+"dim": {
+"s": 4.5,
+"h": 0.46
+},
+"mhu": "farok nélkül",
+"men": "without tail"
+},
+"tehen": {
+"hu": "tehén",
+"en": "cows",
+"dim": {
+"s": 650
+},
+"mhu": "tejelő",
+"men": "dairy cow"
+},
+"elefant": {
+"hu": "afrikai elefánt",
+"en": "African elephants",
+"dim": {
+"s": 6000,
+"m": 3.2
+},
+"mhu": "bika",
+"men": "bull"
+},
+"mosogep": {
+"hu": "mosógép",
+"en": "washing machines",
+"dim": {
+"s": 65,
+"m": 0.85
+},
+"mhu": "",
+"men": ""
+},
+"turorudi": {
+"hu": "Túró Rudi",
+"en": "Túró Rudi bars",
+"dim": {
+"s": 0.03
+},
+"mhu": "",
+"men": ""
+}
+},
+"alanyok": {
+"zsiraf": {
+"hu": "egy zsiráf",
+"en": "a giraffe",
+"dim": {
+"m": 5.0,
+"s": 1200
+},
+"mhu": "kifejlett hím",
+"men": "adult male"
+},
+"elefant": {
+"hu": "egy afrikai elefánt",
+"en": "an African elephant",
+"dim": {
+"m": 3.2,
+"s": 6000
+},
+"mhu": "bika",
+"men": "bull"
+},
+"balna": {
+"hu": "egy kék bálna",
+"en": "a blue whale",
+"dim": {
+"h": 25.0,
+"s": 110000
+},
+"mhu": "kifejlett, átlagos",
+"men": "average adult"
+},
+"jegesmedve": {
+"hu": "egy jegesmedve",
+"en": "a polar bear",
+"dim": {
+"h": 2.4,
+"s": 450
+},
+"mhu": "hím",
+"men": "male"
+},
+"strucc": {
+"hu": "egy strucc",
+"en": "an ostrich",
+"dim": {
+"m": 2.4,
+"s": 110
+},
+"mhu": "hím",
+"men": "male"
+},
+"vizilo": {
+"hu": "egy víziló",
+"en": "a hippo",
+"dim": {
+"s": 1500
+},
+"mhu": "",
+"men": ""
+},
+"orrszarvu": {
+"hu": "egy fehér orrszarvú",
+"en": "a white rhino",
+"dim": {
+"s": 2300
+},
+"mhu": "",
+"men": ""
+},
+"gorilla": {
+"hu": "egy gorilla",
+"en": "a gorilla",
+"dim": {
+"m": 1.7,
+"s": 170
+},
+"mhu": "hím, felegyenesedve",
+"men": "male, standing"
+},
+"panda": {
+"hu": "egy óriáspanda",
+"en": "a giant panda",
+"dim": {
+"s": 100
+},
+"mhu": "",
+"men": ""
+},
+"pingvin": {
+"hu": "egy császárpingvin",
+"en": "an emperor penguin",
+"dim": {
+"m": 1.1,
+"s": 30
+},
+"mhu": "",
+"men": ""
+},
+"kolibri": {
+"hu": "egy kolibri",
+"en": "a hummingbird",
+"dim": {
+"s": 0.003
+},
+"mhu": "rubintorkú",
+"men": "ruby-throated"
+},
+"eger": {
+"hu": "egy házi egér",
+"en": "a house mouse",
+"dim": {
+"h": 0.08,
+"s": 0.02
+},
+"mhu": "farok nélkül",
+"men": "without tail"
+},
+"trex": {
+"hu": "egy Tyrannosaurus rex",
+"en": "a Tyrannosaurus rex",
+"dim": {
+"h": 12.0,
+"s": 8000
+},
+"mhu": "becslés",
+"men": "estimate"
+},
+"cetcapa": {
+"hu": "egy cetcápa",
+"en": "a whale shark",
+"dim": {
+"h": 12.0
+},
+"mhu": "kifejlett",
+"men": "adult"
+},
+"krokodil": {
+"hu": "egy bordás krokodil",
+"en": "a saltwater crocodile",
+"dim": {
+"h": 5.0,
+"s": 500
+},
+"mhu": "hím",
+"men": "male"
+},
+"anakonda": {
+"hu": "egy anakonda",
+"en": "an anaconda",
+"dim": {
+"h": 5.0
+},
+"mhu": "zöld anakonda",
+"men": "green anaconda"
+},
+"lo": {
+"hu": "egy ló",
+"en": "a horse",
+"dim": {
+"m": 1.6,
+"s": 550
+},
+"mhu": "marmagasság",
+"men": "at the withers"
+},
+"teve": {
+"hu": "egy teve",
+"en": "a camel",
+"dim": {
+"m": 2.0,
+"s": 500
+},
+"mhu": "egypúpú, púppal",
+"men": "dromedary, with hump"
+},
+"kenguru": {
+"hu": "egy vörös kenguru",
+"en": "a red kangaroo",
+"dim": {
+"m": 1.5,
+"s": 85
+},
+"mhu": "hím",
+"men": "male"
+},
+"koala": {
+"hu": "egy koala",
+"en": "a koala",
+"dim": {
+"s": 9.0
+},
+"mhu": "",
+"men": ""
+},
+"tehen": {
+"hu": "egy tehén",
+"en": "a cow",
+"dim": {
+"m": 1.45,
+"s": 650
+},
+"mhu": "tejelő",
+"men": "dairy cow"
+},
+"macska": {
+"hu": "egy házimacska",
+"en": "a house cat",
+"dim": {
+"s": 4.5
+},
+"mhu": "",
+"men": ""
+},
+"puli": {
+"hu": "egy puli",
+"en": "a Puli dog",
+"dim": {
+"m": 0.42,
+"s": 13
+},
+"mhu": "marmagasság",
+"men": "at the shoulder"
+},
+"szurkemarha": {
+"hu": "egy magyar szürke bika",
+"en": "a Hungarian Grey bull",
+"dim": {
+"s": 850
+},
+"mhu": "",
+"men": ""
+},
+"mangalica": {
+"hu": "egy mangalica",
+"en": "a Mangalica pig",
+"dim": {
+"s": 250
+},
+"mhu": "kifejlett",
+"men": "adult"
+},
+"tyuk": {
+"hu": "egy tyúk",
+"en": "a hen",
+"dim": {
+"s": 2.0
+},
+"mhu": "",
+"men": ""
+},
+"ferfi": {
+"hu": "egy átlagos magyar férfi",
+"en": "an average Hungarian man",
+"dim": {
+"m": 1.76
+},
+"mhu": "",
+"men": ""
+},
+"no": {
+"hu": "egy átlagos magyar nő",
+"en": "an average Hungarian woman",
+"dim": {
+"m": 1.64
+},
+"mhu": "",
+"men": ""
+},
+"wadlow": {
+"hu": "a valaha élt legmagasabb ember",
+"en": "the tallest man ever",
+"dim": {
+"m": 2.72
+},
+"mhu": "Robert Wadlow",
+"men": "Robert Wadlow"
+},
+"nba": {
+"hu": "egy átlagos NBA-kosaras",
+"en": "an average NBA player",
+"dim": {
+"m": 1.98
+},
+"mhu": "",
+"men": ""
+},
+"ember": {
+"hu": "egy felnőtt ember",
+"en": "an adult",
+"dim": {
+"s": 75
+},
+"mhu": "átlagos",
+"men": "average"
+},
+"eiffel": {
+"hu": "az Eiffel-torony",
+"en": "the Eiffel Tower",
+"dim": {
+"m": 330.0,
+"s": 10100000
+},
+"mhu": "",
+"men": ""
+},
+"szabadsag": {
+"hu": "a Szabadság-szobor",
+"en": "the Statue of Liberty",
+"dim": {
+"m": 93.0
+},
+"mhu": "talapzattal",
+"men": "with pedestal"
+},
+"burdzs": {
+"hu": "a Burdzs Kalifa",
+"en": "the Burj Khalifa",
+"dim": {
+"m": 828.0
+},
+"mhu": "",
+"men": ""
+},
+"kheopsz": {
+"hu": "a Kheopsz-piramis",
+"en": "the Great Pyramid",
+"dim": {
+"m": 139.0,
+"s": 6000000000.0
+},
+"mhu": "mai magassága; kb. 6 millió tonna",
+"men": "present height; c. 6 million tonnes"
+},
+"pisa": {
+"hu": "a pisai ferde torony",
+"en": "the Leaning Tower of Pisa",
+"dim": {
+"m": 56.0
+},
+"mhu": "",
+"men": ""
+},
+"bigben": {
+"hu": "a Big Ben tornya",
+"en": "Big Ben's tower",
+"dim": {
+"m": 96.0
+},
+"mhu": "",
+"men": ""
+},
+"parlament": {
+"hu": "az Országház",
+"en": "the Hungarian Parliament",
+"dim": {
+"m": 96.0
+},
+"mhu": "a kupola",
+"men": "the dome"
+},
+"bazilika": {
+"hu": "a Szent István-bazilika",
+"en": "St Stephen's Basilica",
+"dim": {
+"m": 96.0
+},
+"mhu": "",
+"men": ""
+},
+"everest": {
+"hu": "a Mount Everest",
+"en": "Mount Everest",
+"dim": {
+"m": 8849.0
+},
+"mhu": "tengerszint felett",
+"men": "above sea level"
+},
+"kekes": {
+"hu": "a Kékes",
+"en": "Kékes (Hungary's highest peak)",
+"dim": {
+"m": 1014.0
+},
+"mhu": "tengerszint felett",
+"men": "above sea level"
+},
+"montblanc": {
+"hu": "a Mont Blanc",
+"en": "Mont Blanc",
+"dim": {
+"m": 4806.0
+},
+"mhu": "tengerszint felett",
+"men": "above sea level"
+},
+"gellert": {
+"hu": "a Gellért-hegy",
+"en": "Gellért Hill",
+"dim": {
+"m": 235.0
+},
+"mhu": "tengerszint felett",
+"men": "above sea level"
+},
+"niagara": {
+"hu": "a Niagara Patkó-vízesése",
+"en": "Niagara's Horseshoe Falls",
+"dim": {
+"m": 51.0
+},
+"mhu": "",
+"men": ""
+},
+"angel": {
+"hu": "az Angel-vízesés",
+"en": "Angel Falls",
+"dim": {
+"m": 979.0
+},
+"mhu": "",
+"men": ""
+},
+"krisztus": {
+"hu": "a riói Megváltó Krisztus-szobor",
+"en": "Christ the Redeemer",
+"dim": {
+"m": 38.0
+},
+"mhu": "talapzattal",
+"men": "with pedestal"
+},
+"empire": {
+"hu": "az Empire State Building",
+"en": "the Empire State Building",
+"dim": {
+"m": 381.0
+},
+"mhu": "a tetejéig",
+"men": "to the roof"
+},
+"skytree": {
+"hu": "a Tokyo Skytree",
+"en": "the Tokyo Skytree",
+"dim": {
+"m": 634.0
+},
+"mhu": "",
+"men": ""
+},
+"londoneye": {
+"hu": "a London Eye",
+"en": "the London Eye",
+"dim": {
+"m": 135.0
+},
+"mhu": "",
+"men": ""
+},
+"hyperion": {
+"hu": "a világ legmagasabb fája",
+"en": "the world's tallest tree",
+"dim": {
+"m": 116.0
+},
+"mhu": "Hyperion, mamutfenyő",
+"men": "Hyperion, redwood"
+},
+"sherman": {
+"hu": "a General Sherman óriás mamutfenyő",
+"en": "the General Sherman tree",
+"dim": {
+"m": 84.0
+},
+"mhu": "",
+"men": ""
+},
+"saturn": {
+"hu": "a Saturn V holdrakéta",
+"en": "the Saturn V rocket",
+"dim": {
+"m": 110.6,
+"s": 2970000
+},
+"mhu": "üzemanyaggal",
+"men": "fuelled"
+},
+"monalisa": {
+"hu": "a Mona Lisa",
+"en": "the Mona Lisa",
+"dim": {
+"m": 0.77
+},
+"mhu": "a festmény",
+"men": "the painting"
+},
+"titanic": {
+"hu": "a Titanic",
+"en": "the Titanic",
+"dim": {
+"h": 269.0
+},
+"mhu": "",
+"men": ""
+},
+"a380": {
+"hu": "egy Airbus A380",
+"en": "an Airbus A380",
+"dim": {
+"h": 72.7,
+"s": 277000
+},
+"mhu": "üresen",
+"men": "empty"
+},
+"b737": {
+"hu": "egy Boeing 737",
+"en": "a Boeing 737",
+"dim": {
+"h": 39.5,
+"s": 41400
+},
+"mhu": "-800, üresen",
+"men": "-800, empty"
+},
+"iss": {
+"hu": "a Nemzetközi Űrállomás",
+"en": "the International Space Station",
+"dim": {
+"h": 109.0,
+"s": 420000
+},
+"mhu": "a napelemszárnyakkal",
+"men": "with solar arrays"
+},
+"kamion": {
+"hu": "egy megrakott kamion",
+"en": "a loaded lorry",
+"dim": {
+"s": 40000
+},
+"mhu": "EU-s legnagyobb össztömeg",
+"men": "EU maximum"
+},
+"tank": {
+"hu": "egy Leopard 2 harckocsi",
+"en": "a Leopard 2 tank",
+"dim": {
+"s": 62000
+},
+"mhu": "",
+"men": ""
+},
+"f1": {
+"hu": "egy Forma–1-es autó",
+"en": "a Formula 1 car",
+"dim": {
+"s": 798
+},
+"mhu": "minimális tömeg, pilótával",
+"men": "minimum, with driver"
+},
+"auto": {
+"hu": "egy személyautó",
+"en": "a car",
+"dim": {
+"h": 4.5,
+"s": 1300
+},
+"mhu": "",
+"men": ""
+},
+"busz": {
+"hu": "egy városi busz",
+"en": "a city bus",
+"dim": {
+"h": 12.0,
+"s": 11000
+},
+"mhu": "üresen",
+"men": "empty"
+},
+"emeletes": {
+"hu": "egy londoni emeletes busz",
+"en": "a London double-decker",
+"dim": {
+"m": 4.4
+},
+"mhu": "",
+"men": ""
+},
+"villamos": {
+"hu": "egy budapesti Combino villamos",
+"en": "a Budapest Combino tram",
+"dim": {
+"h": 54.0
+},
+"mhu": "",
+"men": ""
+},
+"bicikli": {
+"hu": "egy bicikli",
+"en": "a bicycle",
+"dim": {
+"s": 13
+},
+"mhu": "",
+"men": ""
+},
+"vagon": {
+"hu": "egy vasúti személykocsi",
+"en": "a railway coach",
+"dim": {
+"h": 26.4
+},
+"mhu": "",
+"men": ""
+},
+"lanchid": {
+"hu": "a Lánchíd",
+"en": "the Chain Bridge",
+"dim": {
+"h": 375.0
+},
+"mhu": "Budapest",
+"men": "Budapest"
+},
+"goldengate": {
+"hu": "a Golden Gate híd",
+"en": "the Golden Gate Bridge",
+"dim": {
+"h": 2737.0
+},
+"mhu": "teljes hossza",
+"men": "total length"
+},
+"margit": {
+"hu": "a Margit-sziget",
+"en": "Margaret Island",
+"dim": {
+"h": 2500.0
+},
+"mhu": "",
+"men": ""
+},
+"andrassy": {
+"hu": "az Andrássy út",
+"en": "Andrássy Avenue",
+"dim": {
+"h": 2310.0
+},
+"mhu": "",
+"men": ""
+},
+"balaton": {
+"hu": "a Balaton",
+"en": "Lake Balaton",
+"dim": {
+"h": 77000.0
+},
+"mhu": "",
+"men": ""
+},
+"duna": {
+"hu": "a Duna",
+"en": "the Danube",
+"dim": {
+"h": 2850000.0
+},
+"mhu": "",
+"men": ""
+},
+"magyarorszag": {
+"hu": "Magyarország nyugatról keletre",
+"en": "Hungary from west to east",
+"dim": {
+"h": 526000.0
+},
+"mhu": "",
+"men": ""
+},
+"nagyfal": {
+"hu": "a kínai nagy fal",
+"en": "the Great Wall of China",
+"dim": {
+"h": 21196000.0
+},
+"mhu": "minden szakasza együtt",
+"men": "all sections"
+},
+"hold": {
+"hu": "a Föld–Hold távolság",
+"en": "the Earth–Moon distance",
+"dim": {
+"h": 384400000.0
+},
+"mhu": "átlagos",
+"men": "average"
+},
+"egyenlito": {
+"hu": "az Egyenlítő",
+"en": "the Equator",
+"dim": {
+"h": 40075000.0
+},
+"mhu": "",
+"men": ""
+},
+"maraton": {
+"hu": "a maratoni táv",
+"en": "a marathon",
+"dim": {
+"h": 42195.0
+},
+"mhu": "",
+"men": ""
+},
+"csatorna": {
+"hu": "a Csatorna-alagút",
+"en": "the Channel Tunnel",
+"dim": {
+"h": 50450.0
+},
+"mhu": "",
+"men": ""
+},
+"focipalya": {
+"hu": "egy focipálya",
+"en": "a football pitch",
+"dim": {
+"h": 105.0
+},
+"mhu": "",
+"men": ""
+},
+"teniszpalya": {
+"hu": "egy teniszpálya",
+"en": "a tennis court",
+"dim": {
+"h": 23.77
+},
+"mhu": "",
+"men": ""
+},
+"kosarpalya": {
+"hu": "egy kosárlabdapálya",
+"en": "a basketball court",
+"dim": {
+"h": 28.0
+},
+"mhu": "",
+"men": ""
+},
+"medence": {
+"hu": "egy olimpiai medence",
+"en": "an Olympic pool",
+"dim": {
+"h": 50.0
+},
+"mhu": "",
+"men": ""
+},
+"zongora": {
+"hu": "egy hangversenyzongora",
+"en": "a concert grand piano",
+"dim": {
+"h": 2.74,
+"s": 480
+},
+"mhu": "",
+"men": ""
+},
+"gitar": {
+"hu": "egy gitár",
+"en": "a guitar",
+"dim": {
+"h": 1.0
+},
+"mhu": "akusztikus",
+"men": "acoustic"
+},
+"teniszuto": {
+"hu": "egy teniszütő",
+"en": "a tennis racket",
+"dim": {
+"h": 0.685
+},
+"mhu": "",
+"men": ""
+},
+"agy": {
+"hu": "egy franciaágy",
+"en": "a double bed",
+"dim": {
+"h": 2.0
+},
+"mhu": "",
+"men": ""
+},
+"kad": {
+"hu": "egy fürdőkád",
+"en": "a bathtub",
+"dim": {
+"h": 1.7
+},
+"mhu": "",
+"men": ""
+},
+"rubik": {
+"hu": "egy Rubik-kocka",
+"en": "a Rubik's Cube",
+"dim": {
+"m": 0.057,
+"s": 0.1
+},
+"mhu": "",
+"men": ""
+},
+"turorudi": {
+"hu": "egy Túró Rudi",
+"en": "a Túró Rudi bar",
+"dim": {
+"s": 0.03
+},
+"mhu": "",
+"men": ""
+},
+"huto": {
+"hu": "egy hűtőszekrény",
+"en": "a fridge",
+"dim": {
+"m": 1.85,
+"s": 65
+},
+"mhu": "",
+"men": ""
+},
+"mosogep": {
+"hu": "egy mosógép",
+"en": "a washing machine",
+"dim": {
+"s": 65
+},
+"mhu": "",
+"men": ""
+},
+"tegla": {
+"hu": "egy tégla",
+"en": "a brick",
+"dim": {
+"s": 3.3
+},
+"mhu": "",
+"men": ""
+},
+"dinnye": {
+"hu": "egy görögdinnye",
+"en": "a watermelon",
+"dim": {
+"s": 6.0
+},
+"mhu": "",
+"men": ""
+},
+"bowling": {
+"hu": "egy bowlinggolyó",
+"en": "a bowling ball",
+"dim": {
+"s": 7.26
+},
+"mhu": "",
+"men": ""
+},
+"focilabda": {
+"hu": "egy focilabda",
+"en": "a football",
+"dim": {
+"s": 0.43
+},
+"mhu": "",
+"men": ""
+},
+"telefon": {
+"hu": "egy okostelefon",
+"en": "a smartphone",
+"dim": {
+"h": 0.15,
+"s": 0.19
+},
+"mhu": "",
+"men": ""
+},
+"kontener": {
+"hu": "egy konténer",
+"en": "a shipping container",
+"dim": {
+"h": 12.19,
+"s": 3750
+},
+"mhu": "40 lábas, üres",
+"men": "40 ft, empty"
+},
+"ajto": {
+"hu": "egy szobaajtó",
+"en": "a door",
+"dim": {
+"m": 2.0
+},
+"mhu": "",
+"men": ""
+},
+"kosargyuru": {
+"hu": "a kosárgyűrű",
+"en": "a basketball hoop",
+"dim": {
+"m": 3.05
+},
+"mhu": "magassága",
+"men": "height"
+},
+"focikapu": {
+"hu": "egy focikapu",
+"en": "a football goal",
+"dim": {
+"h": 7.32,
+"m": 2.44
+},
+"mhu": "szélessége / magassága",
+"men": "width / height"
+}
+},
+"kartyak": [
+{
+"e": "a4",
+"d": "h",
+"a": [
+"kad",
+"zongora",
+"anakonda",
+"cetcapa",
+"vagon",
+"villamos",
+"titanic",
+"goldengate"
+]
+},
+{
+"e": "a4",
+"d": "m",
+"a": [
+"monalisa",
+"huto",
+"wadlow",
+"zsiraf",
+"bazilika",
+"saturn",
+"kheopsz",
+"angel"
+]
+},
+{
+"e": "a4",
+"d": "s",
+"a": [
+"turorudi",
+"focilabda",
+"bowling",
+"puli",
+"mosogep",
+"strucc",
+"gorilla",
+"krokodil"
+]
+},
+{
+"e": "ceruza",
+"d": "h",
+"a": [
+"teniszuto",
+"agy",
+"focikapu",
+"kontener",
+"teniszpalya",
+"b737",
+"focipalya",
+"lanchid"
+]
+},
+{
+"e": "gyufa",
+"d": "h",
+"a": [
+"gitar",
+"jegesmedve",
+"auto",
+"trex",
+"balna",
+"medence",
+"iss",
+"margit"
+]
+},
+{
+"e": "banan",
+"d": "h",
+"a": [
+"kad",
+"jegesmedve",
+"focikapu",
+"busz",
+"kosarpalya",
+"b737",
+"a380",
+"andrassy"
+]
+},
+{
+"e": "banan",
+"d": "s",
+"a": [
+"tegla",
+"bicikli",
+"pingvin",
+"panda",
+"mangalica",
+"tehen",
+"vizilo",
+"elefant"
+]
+},
+{
+"e": "pizza",
+"d": "h",
+"a": [
+"teniszuto",
+"zongora",
+"anakonda",
+"kontener",
+"teniszpalya",
+"villamos",
+"titanic",
+"andrassy"
+]
+},
+{
+"e": "bakelit",
+"d": "h",
+"a": [
+"gitar",
+"agy",
+"krokodil",
+"busz",
+"kosarpalya",
+"medence",
+"a380",
+"goldengate"
+]
+},
+{
+"e": "lego",
+"d": "h",
+"a": [
+"telefon",
+"gitar",
+"auto",
+"cetcapa",
+"balna",
+"b737",
+"iss",
+"lanchid"
+]
+},
+{
+"e": "lego",
+"d": "m",
+"a": [
+"rubik",
+"ferfi",
+"nba",
+"kosargyuru",
+"niagara",
+"bigben",
+"londoneye",
+"kekes"
+]
+},
+{
+"e": "lego",
+"d": "s",
+"a": [
+"eger",
+"focilabda",
+"tyuk",
+"koala",
+"bicikli",
+"pingvin",
+"kenguru",
+"gorilla"
+]
+},
+{
+"e": "rizs",
+"d": "h",
+"a": [
+"telefon",
+"agy",
+"zongora",
+"cetcapa",
+"trex",
+"vagon",
+"medence",
+"focipalya"
+]
+},
+{
+"e": "szazas",
+"d": "h",
+"a": [
+"eger",
+"kad",
+"krokodil",
+"focikapu",
+"vagon",
+"villamos",
+"focipalya",
+"margit"
+]
+},
+{
+"e": "szazas",
+"d": "s",
+"a": [
+"turorudi",
+"tegla",
+"macska",
+"puli",
+"ember",
+"mangalica",
+"teve",
+"szurkemarha"
+]
+},
+{
+"e": "telefon",
+"d": "h",
+"a": [
+"teniszuto",
+"jegesmedve",
+"anakonda",
+"kontener",
+"teniszpalya",
+"medence",
+"iss",
+"goldengate"
+]
+},
+{
+"e": "telefon",
+"d": "s",
+"a": [
+"tyuk",
+"dinnye",
+"mosogep",
+"ember",
+"mangalica",
+"f1",
+"szurkemarha",
+"orrszarvu"
+]
+},
+{
+"e": "teniszuto",
+"d": "h",
+"a": [
+"jegesmedve",
+"auto",
+"trex",
+"balna",
+"kosarpalya",
+"a380",
+"margit",
+"csatorna"
+]
+},
+{
+"e": "bicikli",
+"d": "h",
+"a": [
+"auto",
+"busz",
+"kontener",
+"balna",
+"villamos",
+"titanic",
+"lanchid",
+"balaton"
+]
+},
+{
+"e": "bicikli",
+"d": "s",
+"a": [
+"huto",
+"strucc",
+"gorilla",
+"lo",
+"zsiraf",
+"elefant",
+"kamion",
+"tank"
+]
+},
+{
+"e": "agy",
+"d": "h",
+"a": [
+"krokodil",
+"busz",
+"trex",
+"vagon",
+"a380",
+"titanic",
+"andrassy",
+"maraton"
+]
+},
+{
+"e": "auto",
+"d": "h",
+"a": [
+"cetcapa",
+"teniszpalya",
+"kosarpalya",
+"b737",
+"focipalya",
+"andrassy",
+"maraton",
+"magyarorszag"
+]
+},
+{
+"e": "auto",
+"d": "m",
+"a": [
+"wadlow",
+"krisztus",
+"sherman",
+"szabadsag",
+"hyperion",
+"gellert",
+"burdzs",
+"montblanc"
+]
+},
+{
+"e": "auto",
+"d": "s",
+"a": [
+"kontener",
+"elefant",
+"busz",
+"kamion",
+"tank",
+"balna",
+"iss",
+"eiffel"
+]
+},
+{
+"e": "busz",
+"d": "h",
+"a": [
+"teniszpalya",
+"kosarpalya",
+"b737",
+"focipalya",
+"iss",
+"margit",
+"maraton",
+"csatorna"
+]
+},
+{
+"e": "busz",
+"d": "m",
+"a": [
+"krisztus",
+"pisa",
+"bazilika",
+"parlament",
+"gellert",
+"empire",
+"skytree",
+"everest"
+]
+},
+{
+"e": "busz",
+"d": "s",
+"a": [
+"kamion",
+"b737",
+"tank",
+"balna",
+"a380",
+"iss",
+"saturn",
+"eiffel"
+]
+},
+{
+"e": "emeletes",
+"d": "m",
+"a": [
+"niagara",
+"szabadsag",
+"bigben",
+"hyperion",
+"londoneye",
+"empire",
+"skytree",
+"kekes"
+]
+},
+{
+"e": "villamos",
+"d": "h",
+"a": [
+"focipalya",
+"titanic",
+"lanchid",
+"margit",
+"goldengate",
+"csatorna",
+"balaton",
+"duna"
+]
+},
+{
+"e": "kontener",
+"d": "h",
+"a": [
+"teniszpalya",
+"vagon",
+"villamos",
+"a380",
+"titanic",
+"lanchid",
+"maraton",
+"magyarorszag"
+]
+},
+{
+"e": "kontener",
+"d": "m",
+"a": [
+"krisztus",
+"pisa",
+"bigben",
+"parlament",
+"kheopsz",
+"gellert",
+"angel",
+"montblanc"
+]
+},
+{
+"e": "kontener",
+"d": "s",
+"a": [
+"trex",
+"busz",
+"kamion",
+"tank",
+"balna",
+"a380",
+"iss",
+"eiffel"
+]
+},
+{
+"e": "vagon",
+"d": "h",
+"a": [
+"medence",
+"villamos",
+"focipalya",
+"lanchid",
+"andrassy",
+"maraton",
+"balaton",
+"duna"
+]
+},
+{
+"e": "teniszpalya",
+"d": "h",
+"a": [
+"medence",
+"villamos",
+"focipalya",
+"titanic",
+"andrassy",
+"goldengate",
+"csatorna",
+"magyarorszag"
+]
+},
+{
+"e": "kosarpalya",
+"d": "h",
+"a": [
+"villamos",
+"a380",
+"titanic",
+"lanchid",
+"margit",
+"maraton",
+"balaton",
+"duna"
+]
+},
+{
+"e": "medence",
+"d": "h",
+"a": [
+"focipalya",
+"iss",
+"lanchid",
+"andrassy",
+"goldengate",
+"csatorna",
+"balaton",
+"duna"
+]
+},
+{
+"e": "focipalya",
+"d": "h",
+"a": [
+"titanic",
+"lanchid",
+"andrassy",
+"margit",
+"maraton",
+"csatorna",
+"balaton",
+"magyarorszag"
+]
+},
+{
+"e": "focikapu",
+"d": "h",
+"a": [
+"teniszpalya",
+"vagon",
+"medence",
+"a380",
+"iss",
+"margit",
+"goldengate",
+"magyarorszag"
+]
+},
+{
+"e": "focikapu",
+"d": "m",
+"a": [
+"emeletes",
+"pisa",
+"sherman",
+"saturn",
+"londoneye",
+"empire",
+"burdzs",
+"everest"
+]
+},
+{
+"e": "lanchid",
+"d": "h",
+"a": [
+"andrassy",
+"margit",
+"goldengate",
+"csatorna",
+"balaton",
+"magyarorszag",
+"duna",
+"nagyfal"
+]
+},
+{
+"e": "teniszlabda",
+"d": "m",
+"a": [
+"tehen",
+"no",
+"ajto",
+"emeletes",
+"sherman",
+"hyperion",
+"kheopsz",
+"montblanc"
+]
+},
+{
+"e": "teniszlabda",
+"d": "s",
+"a": [
+"focilabda",
+"macska",
+"pingvin",
+"panda",
+"strucc",
+"teve",
+"f1",
+"orrszarvu"
+]
+},
+{
+"e": "focilabda",
+"d": "m",
+"a": [
+"monalisa",
+"no",
+"nba",
+"kosargyuru",
+"niagara",
+"bazilika",
+"londoneye",
+"kekes"
+]
+},
+{
+"e": "focilabda",
+"d": "s",
+"a": [
+"dinnye",
+"koala",
+"kenguru",
+"panda",
+"teve",
+"lo",
+"vizilo",
+"elefant"
+]
+},
+{
+"e": "kosarlabda",
+"d": "m",
+"a": [
+"lo",
+"ferfi",
+"ajto",
+"zsiraf",
+"szabadsag",
+"parlament",
+"skytree",
+"everest"
+]
+},
+{
+"e": "kosarlabda",
+"d": "s",
+"a": [
+"macska",
+"bowling",
+"mosogep",
+"panda",
+"zongora",
+"szurkemarha",
+"orrszarvu",
+"kamion"
+]
+},
+{
+"e": "golflabda",
+"d": "m",
+"a": [
+"kenguru",
+"huto",
+"ajto",
+"emeletes",
+"niagara",
+"saturn",
+"kheopsz",
+"angel"
+]
+},
+{
+"e": "golflabda",
+"d": "s",
+"a": [
+"rubik",
+"dinnye",
+"puli",
+"ember",
+"mangalica",
+"teve",
+"f1",
+"vizilo"
+]
+},
+{
+"e": "pingpong",
+"d": "m",
+"a": [
+"tehen",
+"ferfi",
+"nba",
+"wadlow",
+"pisa",
+"bazilika",
+"hyperion",
+"burdzs"
+]
+},
+{
+"e": "pingpong",
+"d": "s",
+"a": [
+"eger",
+"telefon",
+"tyuk",
+"bowling",
+"bicikli",
+"huto",
+"ember",
+"strucc"
+]
+},
+{
+"e": "bowling",
+"d": "s",
+"a": [
+"pingvin",
+"kenguru",
+"gorilla",
+"lo",
+"szurkemarha",
+"orrszarvu",
+"kamion",
+"tank"
+]
+},
+{
+"e": "tegla",
+"d": "h",
+"a": [
+"teniszuto",
+"agy",
+"anakonda",
+"cetcapa",
+"kosarpalya",
+"b737",
+"iss",
+"goldengate"
+]
+},
+{
+"e": "tegla",
+"d": "m",
+"a": [
+"monalisa",
+"no",
+"ajto",
+"kosargyuru",
+"szabadsag",
+"bigben",
+"empire",
+"skytree"
+]
+},
+{
+"e": "tegla",
+"d": "s",
+"a": [
+"koala",
+"puli",
+"gorilla",
+"zongora",
+"tehen",
+"vizilo",
+"elefant",
+"tank"
+]
+},
+{
+"e": "rubik",
+"d": "m",
+"a": [
+"monalisa",
+"no",
+"nba",
+"zsiraf",
+"krisztus",
+"parlament",
+"eiffel",
+"montblanc"
+]
+},
+{
+"e": "rubik",
+"d": "h",
+"a": [
+"telefon",
+"kad",
+"focikapu",
+"cetcapa",
+"vagon",
+"kosarpalya",
+"focipalya",
+"lanchid"
+]
+},
+{
+"e": "rubik",
+"d": "s",
+"a": [
+"tegla",
+"bowling",
+"bicikli",
+"panda",
+"mangalica",
+"f1",
+"vizilo",
+"orrszarvu"
+]
+},
+{
+"e": "palack",
+"d": "m",
+"a": [
+"pingvin",
+"ferfi",
+"wadlow",
+"emeletes",
+"sherman",
+"saturn",
+"gellert",
+"angel"
+]
+},
+{
+"e": "palack",
+"d": "s",
+"a": [
+"dinnye",
+"koala",
+"mosogep",
+"jegesmedve",
+"tehen",
+"auto",
+"trex",
+"busz"
+]
+},
+{
+"e": "huto",
+"d": "m",
+"a": [
+"zsiraf",
+"niagara",
+"sherman",
+"bigben",
+"hyperion",
+"gellert",
+"burdzs",
+"kekes"
+]
+},
+{
+"e": "huto",
+"d": "s",
+"a": [
+"jegesmedve",
+"teve",
+"lo",
+"szurkemarha",
+"orrszarvu",
+"elefant",
+"kamion",
+"saturn"
+]
+},
+{
+"e": "ajto",
+"d": "m",
+"a": [
+"emeletes",
+"krisztus",
+"szabadsag",
+"parlament",
+"londoneye",
+"empire",
+"skytree",
+"everest"
+]
+},
+{
+"e": "emelet",
+"d": "m",
+"a": [
+"krisztus",
+"pisa",
+"bazilika",
+"parlament",
+"kheopsz",
+"eiffel",
+"angel",
+"everest"
+]
+},
+{
+"e": "kosargyuru",
+"d": "m",
+"a": [
+"niagara",
+"pisa",
+"bigben",
+"hyperion",
+"londoneye",
+"eiffel",
+"burdzs",
+"montblanc"
+]
+},
+{
+"e": "ember",
+"d": "m",
+"a": [
+"emeletes",
+"niagara",
+"szabadsag",
+"bigben",
+"kheopsz",
+"empire",
+"angel",
+"kekes"
+]
+},
+{
+"e": "ember",
+"d": "s",
+"a": [
+"mangalica",
+"krokodil",
+"f1",
+"szurkemarha",
+"kontener",
+"elefant",
+"tank",
+"saturn"
+]
+},
+{
+"e": "zsiraf",
+"d": "m",
+"a": [
+"krisztus",
+"sherman",
+"bazilika",
+"hyperion",
+"gellert",
+"eiffel",
+"burdzs",
+"everest"
+]
+},
+{
+"e": "zsiraf",
+"d": "s",
+"a": [
+"orrszarvu",
+"kontener",
+"trex",
+"busz",
+"b737",
+"balna",
+"a380",
+"eiffel"
+]
+},
+{
+"e": "kheopsz",
+"d": "m",
+"a": [
+"eiffel",
+"empire",
+"skytree",
+"burdzs",
+"angel",
+"kekes",
+"montblanc",
+"everest"
+]
+},
+{
+"e": "puli",
+"d": "m",
+"a": [
+"kenguru",
+"no",
+"strucc",
+"kosargyuru",
+"sherman",
+"parlament",
+"skytree",
+"montblanc"
+]
+},
+{
+"e": "puli",
+"d": "s",
+"a": [
+"mosogep",
+"ember",
+"gorilla",
+"tehen",
+"f1",
+"vizilo",
+"kamion",
+"tank"
+]
+},
+{
+"e": "cukor",
+"d": "s",
+"a": [
+"tegla",
+"koala",
+"huto",
+"strucc",
+"zongora",
+"zsiraf",
+"vizilo",
+"tank"
+]
+},
+{
+"e": "vodor",
+"d": "s",
+"a": [
+"huto",
+"panda",
+"mangalica",
+"lo",
+"auto",
+"elefant",
+"trex",
+"balna"
+]
+},
+{
+"e": "cement",
+"d": "s",
+"a": [
+"mosogep",
+"kenguru",
+"krokodil",
+"teve",
+"szurkemarha",
+"kontener",
+"kamion",
+"saturn"
+]
+},
+{
+"e": "tojas",
+"d": "s",
+"a": [
+"tyuk",
+"macska",
+"bicikli",
+"ember",
+"gorilla",
+"teve",
+"zsiraf",
+"auto"
+]
+},
+{
+"e": "tojas",
+"d": "h",
+"a": [
+"gitar",
+"kad",
+"anakonda",
+"cetcapa",
+"teniszpalya",
+"kosarpalya",
+"titanic",
+"andrassy"
+]
+},
+{
+"e": "dinnye",
+"d": "s",
+"a": [
+"puli",
+"kenguru",
+"jegesmedve",
+"zongora",
+"tehen",
+"auto",
+"trex",
+"b737"
+]
+},
+{
+"e": "tyuk",
+"d": "s",
+"a": [
+"macska",
+"bicikli",
+"ember",
+"jegesmedve",
+"krokodil",
+"f1",
+"orrszarvu",
+"busz"
+]
+},
+{
+"e": "macska",
+"d": "s",
+"a": [
+"koala",
+"mosogep",
+"strucc",
+"lo",
+"f1",
+"vizilo",
+"elefant",
+"tank"
+]
+},
+{
+"e": "macska",
+"d": "h",
+"a": [
+"agy",
+"anakonda",
+"focikapu",
+"teniszpalya",
+"vagon",
+"medence",
+"titanic",
+"maraton"
+]
+},
+{
+"e": "tehen",
+"d": "s",
+"a": [
+"zsiraf",
+"orrszarvu",
+"kontener",
+"trex",
+"b737",
+"balna",
+"iss",
+"saturn"
+]
+},
+{
+"e": "elefant",
+"d": "s",
+"a": [
+"busz",
+"kamion",
+"b737",
+"tank",
+"balna",
+"a380",
+"iss",
+"eiffel"
+]
+},
+{
+"e": "elefant",
+"d": "m",
+"a": [
+"niagara",
+"szabadsag",
+"bazilika",
+"hyperion",
+"gellert",
+"empire",
+"burdzs",
+"kekes"
+]
+},
+{
+"e": "mosogep",
+"d": "s",
+"a": [
+"gorilla",
+"teve",
+"lo",
+"szurkemarha",
+"vizilo",
+"elefant",
+"kamion",
+"saturn"
+]
+},
+{
+"e": "mosogep",
+"d": "m",
+"a": [
+"ferfi",
+"ajto",
+"wadlow",
+"emeletes",
+"bazilika",
+"kheopsz",
+"gellert",
+"angel"
+]
+},
+{
+"e": "turorudi",
+"d": "s",
+"a": [
+"rubik",
+"tegla",
+"pingvin",
+"huto",
+"panda",
+"krokodil",
+"tehen",
+"zsiraf"
+]
+}
+]
+}
