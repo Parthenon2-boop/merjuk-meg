@@ -28,6 +28,32 @@ static func kartya_db() -> int:
 	return adat()["kartyak"].size()
 
 
+## igaz, ha a kérdésfájl hiányzik vagy hibás (ilyenkor nem indulhat játék)
+static func adat_hiba() -> bool:
+	return kartya_db() == 0
+
+
+## a kártya állandó azonosítója: a tartalmából (egység, dimenzió, alanyok) képzett ellenőrzőösszeg,
+## így a kérdésfájl újragenerálása után is ugyanaz marad, ha a kártya nem változott
+static func kartya_azon(k: int) -> String:
+	var c: Dictionary = adat()["kartyak"][k]
+	var a: Array = c["a"]
+	return ("%s|%s|%s" % [c["e"], c["d"], ",".join(a.map(func(x): return str(x)))]).md5_text().left(12)
+
+
+## a megkevert pakli átrendezése: a még nem látott kártyák kerülnek a pakli tetejére (a végére,
+## mert onnan húzunk), a már látottak alulra; a keverés sorrendje mindkét csoporton belül megmarad
+static func pakli_rendez(pakli: Array, latott: Array) -> Array:
+	var regi: Array = []
+	var uj_k: Array = []
+	for k in pakli:
+		if kartya_azon(int(k)) in latott:
+			regi.append(k)
+		else:
+			uj_k.append(k)
+	return regi + uj_k
+
+
 # ── Véletlen (saját, hogy online és mentésből is ugyanúgy menjen) ────
 
 static func _rnd(a: Dictionary) -> float:
@@ -79,10 +105,72 @@ static func szam(x: float, tizedes_jel := ",") -> String:
 	return t + ki
 
 
+## a beírt tipp értelmezése (tizedes: "," magyarul, "." angolul). NAN, ha nem értelmezhető.
+## Szóköz (és keskeny/nem törő szóköz) mindig ezres tagoló; a másik írásjel („.” magyarul) is az,
+## ha pontosan három számjegy követi – így „1.000” = 1000, „1.234.567” = 1234567, de „1.5” = 1,5.
+## Ha a tizedesjel többször szerepel (pl. „1,234,567”) és minden csoport háromjegyű, ezres tagolás.
+## Negatív szám nincs (minden válasz pozitív), ezért a mínuszjel érvénytelen.
+static func szam_beolvas(s: String, tizedes := ",") -> float:
+	var ezres := "." if tizedes == "," else ","
+	var csop: Array = [""]
+	var jel: Array = []
+	for ch in s.strip_edges():
+		if ch >= "0" and ch <= "9":
+			csop[-1] += ch
+		elif ch in [" ", " ", " ", " "]:
+			if not jel.is_empty() and jel[-1] == " " and csop[-1] == "":
+				continue   # több szóköz egymás után = egy
+			jel.append(" ")
+			csop.append("")
+		elif ch == "." or ch == ",":
+			jel.append(ch)
+			csop.append("")
+		else:
+			return NAN
+	# gépelés közben: a végén álló írásjelet nem vesszük figyelembe („12,” = 12)
+	if not jel.is_empty() and csop[-1] == "":
+		jel.pop_back()
+		csop.pop_back()
+	# az elején álló tizedesjel: „,5” = 0,5
+	if not jel.is_empty() and csop[0] == "" and jel.size() == 1 and jel[0] != " ":
+		csop[0] = "0"
+	for c in csop:
+		if c == "":
+			return NAN
+	var n_tiz := jel.count(tizedes)
+	var n_ez := jel.count(ezres)
+	var tiz := -1   # a tizedesjel helye a jel tömbben
+	if n_tiz == 1:
+		tiz = jel.find(tizedes)
+	elif n_tiz > 1:
+		if n_ez > 0:
+			return NAN
+	elif n_ez == 1:
+		var k := jel.find(ezres)
+		if not _ezres_csoport(csop, k):
+			tiz = k   # pl. „1.5”, „0.001”, „1000.25”: ez inkább tizedesjel
+	# a tizedesjel csak az utolsó lehet; előtte minden jel ezres tagoló
+	if tiz >= 0 and tiz != jel.size() - 1:
+		return NAN
+	var vege := jel.size() if tiz < 0 else tiz
+	for k in vege:
+		if not _ezres_csoport(csop, k):
+			return NAN
+	var egesz := "".join(csop.slice(0, vege + 1))
+	var tort: String = csop[tiz + 1] if tiz >= 0 else ""
+	return (egesz + "." + tort).to_float() if tort != "" else egesz.to_float()
+
+
+## igaz, ha a k-adik jel után pontosan három számjegy jön, és az első csoport 1–3 jegyű, nem „0”
+static func _ezres_csoport(csop: Array, k: int) -> bool:
+	var elso: String = csop[0]
+	return str(csop[k + 1]).length() == 3 and elso.length() <= 3 and not elso.begins_with("0")
+
+
 # ── Új játék ───────────────────────────────────────────────
 
-## jatekosok: [{nev, gep}]
-static func uj(jatekosok: Array, mag: int) -> Dictionary:
+## jatekosok: [{nev, gep}]; latott: a már lejátszott kártyák azonosítói (ezek kerülnek a pakli aljára)
+static func uj(jatekosok: Array, mag: int, latott: Array = []) -> Dictionary:
 	var n := jatekosok.size()
 	var a := {
 		"jatekosok": [], "fazis": "valaszt", "felolvaso": 0, "kor": 0, "korok": n * (2 if n <= 5 else 1),
@@ -101,7 +189,7 @@ static func uj(jatekosok: Array, mag: int) -> Dictionary:
 		var t: int = p[i]
 		p[i] = p[k]
 		p[k] = t
-	a["pakli"] = p
+	a["pakli"] = pakli_rendez(p, latott) if not latott.is_empty() else p
 	a["felolvaso"] = _rnd_int(a, n)
 	_uj_kartya(a)
 	a["naplo"].append({"t": "kor", "felolvaso": a["felolvaso"], "kor": 1})
@@ -121,10 +209,42 @@ static func normalizal(a: Dictionary) -> Dictionary:
 	return a
 
 
+## egy (mentésből betöltött) állapot épnek látszik-e: megvannak a kulcsok, jó típusokkal
+static func ervenyes(a: Dictionary) -> bool:
+	for k in ["felolvaso", "kor", "korok", "kerdes_n", "kartya", "opcio", "rng", "lepes", "ido"]:
+		if not typeof(a.get(k)) in [TYPE_FLOAT, TYPE_INT]:
+			return false
+	for k in ["volt", "pakli", "naplo", "jatekosok"]:
+		if not a.get(k) is Array:
+			return false
+	if not (a.get("fazis") is String and a.get("nyertes") is String):
+		return false
+	var n: int = a["jatekosok"].size()
+	if n < MIN_JATEKOS or n > MAX_JATEKOS or int(a["felolvaso"]) < 0 or int(a["felolvaso"]) >= n:
+		return false
+	if int(a["kartya"]) < 0 or int(a["kartya"]) >= kartya_db():
+		return false
+	for k in a["pakli"]:
+		if not typeof(k) in [TYPE_FLOAT, TYPE_INT] or int(k) < 0 or int(k) >= kartya_db():
+			return false
+	for j in a["jatekosok"]:
+		if not j is Dictionary:
+			return false
+		for k in ["pont", "jelolo", "tipp", "ugyes"]:
+			if not typeof(j.get(k)) in [TYPE_FLOAT, TYPE_INT]:
+				return false
+		if not (j.get("nev") is String and j.get("gep") is bool and j.get("kesz") is bool):
+			return false
+	return true
+
+
 static func _uj_kartya(a: Dictionary) -> void:
 	if a["pakli"].is_empty():
 		var p: Array = range(kartya_db())
 		a["pakli"] = p
+	if a["pakli"].is_empty():
+		a["kartya"] = -1   # nincs kérdés (hibás kérdésfájl): a hívó az adat_hiba()-val ellenőrizze
+		return
 	a["kartya"] = a["pakli"].pop_back()
 	a["volt"] = []
 	a["opcio"] = -1

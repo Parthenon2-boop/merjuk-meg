@@ -29,6 +29,9 @@ var _mutat := {}               # ami a kijelzőn/táblákon éppen látszik (a f
 var _lat_pont: Array = []      # a pultokon látszó pontszámok (a felfedéskor nőnek)
 var _tipp_szoveg := ""
 var _vendeg_var := -1
+var _szunet_fedo: Control = null   # a nyitott szünetmenü (a második Esc ezt zárja be)
+var _fomenuben := false
+var _tipp_elonezet: Label = null
 
 # a stúdió elemei
 var _pultok: Array = []
@@ -48,6 +51,7 @@ func _ready() -> void:
 	Halo.uzenet.connect(_halo_uzenet)
 	Halo.allapot_valtozott.connect(_halo_allapot)
 	get_tree().auto_accept_quit = true
+	get_tree().quit_on_go_back = false   # Androidon a vissza gomb ne lépjen ki azonnal (ld. _notification)
 	if bool(Adat.beall["teljes"]) and not OS.has_feature("web"):
 		DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_FULLSCREEN)
 	var args := OS.get_cmdline_user_args()
@@ -123,7 +127,13 @@ func _tema() -> Theme:
 func _uj_kepernyo(hatter := true) -> Control:
 	if _kepernyo:
 		_kepernyo.queue_free()
+	if is_instance_valid(_fedo):
+		_fedo.queue_free()
 	_fedo = null
+	if is_instance_valid(_szunet_fedo):
+		_szunet_fedo.queue_free()
+	_szunet_fedo = null
+	_fomenuben = false
 	_kepernyo = Control.new()
 	_kepernyo.set_anchors_preset(Control.PRESET_FULL_RECT)
 	add_child(_kepernyo)
@@ -231,14 +241,20 @@ func _fomenu(hiba := "") -> void:
 	cim.add_theme_constant_override("outline_size", 14)
 	cim.add_theme_color_override("font_outline_color", Rajz.NEON_R.darkened(0.2))
 	_cimke(v, Nyelv.t("alcim"), 18).add_theme_color_override("font_color", Rajz.NEON_K)
+	_fomenuben = true
+	if Szabaly.adat_hiba():
+		hiba = Nyelv.t("adat_hiba")
 	if hiba != "":
 		_cimke(v, hiba, 18).add_theme_color_override("font_color", Rajz.PIROS)
 	var sz := _gomb(v, Nyelv.t("szabaly"), _szabaly_menu)
 	sz.add_theme_stylebox_override("normal", _stilus(Color("b8226e"), Rajz.NEON_R, 12))
-	if not Adat.mentett_jatek().is_empty():
-		_gomb(v, Nyelv.t("folytat"), _folytat)
-	_gomb(v, Nyelv.t("uj_jatek"), _uj_jatek_menu)
-	_gomb(v, Nyelv.t("online"), _online_menu)
+	if not Szabaly.adat_hiba():
+		if not Adat.mentett_jatek().is_empty():
+			_gomb(v, Nyelv.t("folytat"), _folytat)
+		_gomb(v, Nyelv.t("uj_jatek"), _uj_jatek_menu)
+		var nb := _gomb(v, Nyelv.t("napi"), _napi_menu)
+		nb.add_theme_stylebox_override("normal", _stilus(Color("1f6f8a"), Rajz.NEON_K, 12))
+		_gomb(v, Nyelv.t("online"), _online_menu)
 	_gomb(v, Nyelv.t("stat"), _stat_menu)
 	_gomb(v, Nyelv.t("beall"), _beall_menu)
 	if not OS.has_feature("web"):
@@ -699,7 +715,10 @@ func _indit_uj() -> void:
 	var jk: Array = []
 	for h in helyek:
 		jk.append({"nev": h["nev"], "gep": h["tipus"] == "gep"})
-	a = Szabaly.uj(jk, randi())
+	a = Szabaly.uj(jk, randi(), Adat.latott)
+	if Szabaly.adat_hiba():
+		_fomenu(Nyelv.t("adat_hiba"))
+		return
 	_vege_mutatva = false
 	if mod == "gazda":
 		en = 0
@@ -1073,36 +1092,53 @@ func _billentyuzet() -> void:
 	h.alignment = BoxContainer.ALIGNMENT_CENTER
 	h.add_theme_constant_override("separation", 10)
 	_akcio.add_child(h)
-	_tipp_mezo = LineEdit.new()
+	_tipp_mezo = _tipp_mezo_uj(func(t): _tipp_szoveg = t)
 	_tipp_mezo.text = _tipp_szoveg
-	_tipp_mezo.custom_minimum_size = Vector2(300, 52)
-	_tipp_mezo.max_length = 12
-	_tipp_mezo.alignment = HORIZONTAL_ALIGNMENT_CENTER
-	_tipp_mezo.add_theme_font_size_override("font_size", 30)
-	_tipp_mezo.add_theme_font_override("font", Rajz.fekete_betu)
-	_tipp_mezo.placeholder_text = "?"
-	_tipp_mezo.virtual_keyboard_type = LineEdit.KEYBOARD_TYPE_NUMBER_DECIMAL
-	_tipp_mezo.text_changed.connect(func(s):
-		var tiszta := ""
-		for ch in s:
-			if ch in "0123456789":
-				tiszta += ch
-			elif ch in ",." and not ("," in tiszta):
-				tiszta += ","
-		if tiszta != s:
-			_tipp_mezo.text = tiszta
-			_tipp_mezo.caret_column = tiszta.length()
-		_tipp_szoveg = tiszta)
 	_tipp_mezo.text_submitted.connect(func(_s): _tipp_kuld())
 	h.add_child(_tipp_mezo)
 	var ok := _gomb(h, Nyelv.t("tipp_ok"), _tipp_kuld)
 	ok.custom_minimum_size = Vector2(220, 52)
 	ok.add_theme_stylebox_override("normal", _stilus(Color("1f8a52"), Rajz.ZOLD, 12))
 	ok.add_theme_stylebox_override("hover", _stilus(Color("27a864"), Color.WHITE, 12))
+	_szambillentyuk(_akcio)
+	_tipp_elonezet = _cimke(_akcio, "", 16)
+	_tipp_elonezet.add_theme_color_override("font_color", Rajz.ARANY)
+	_tipp_elonezet_frissit()
+	_cimke(_akcio, Nyelv.t("kerekit"), 13).modulate = Color(1, 1, 1, 0.6)
+	if not OS.has_feature("mobile") and not OS.has_feature("web_android") and not OS.has_feature("web_ios"):
+		_tipp_mezo.call_deferred("grab_focus")
+
+
+## a tippmező: ezres tagolót és tizedesjelet is elfogad; a többi karaktert kiszűri
+func _tipp_mezo_uj(valtozott: Callable) -> LineEdit:
+	var m := LineEdit.new()
+	m.custom_minimum_size = Vector2(300, 52)
+	m.max_length = 18
+	m.alignment = HORIZONTAL_ALIGNMENT_CENTER
+	m.add_theme_font_size_override("font_size", 30)
+	m.add_theme_font_override("font", Rajz.fekete_betu)
+	m.placeholder_text = "?"
+	m.virtual_keyboard_type = LineEdit.KEYBOARD_TYPE_NUMBER_DECIMAL
+	m.text_changed.connect(func(s):
+		var tiszta := ""
+		for ch in s:
+			if ch in "0123456789., \u00a0\u2009\u202f":
+				tiszta += ch
+		if tiszta != s:
+			var c: int = m.caret_column - (s.length() - tiszta.length())
+			m.text = tiszta
+			m.caret_column = clampi(c, 0, tiszta.length())
+		valtozott.call(tiszta)
+		_tipp_elonezet_frissit())
+	return m
+
+
+## a képernyős számbillentyűk (telefonon kényelmes)
+func _szambillentyuk(szulo: Control) -> void:
 	var g := HBoxContainer.new()
 	g.alignment = BoxContainer.ALIGNMENT_CENTER
 	g.add_theme_constant_override("separation", 5)
-	_akcio.add_child(g)
+	szulo.add_child(g)
 	for ch in ["1", "2", "3", "4", "5", "6", "7", "8", "9", "0", _tj(), "⌫"]:
 		var b := Button.new()
 		b.text = ch
@@ -1111,24 +1147,47 @@ func _billentyuzet() -> void:
 		b.focus_mode = Control.FOCUS_NONE
 		b.pressed.connect(func():
 			Hang.szol("kattint", 1.2)
-			if ch == "⌫":
-				_tipp_szoveg = _tipp_szoveg.left(-1)
-			elif ch in ",." and not "," in _tipp_szoveg:
-				_tipp_szoveg += ","
-			elif ch.is_valid_int() and _tipp_szoveg.length() < 12:
-				_tipp_szoveg += ch
-			_tipp_mezo.text = _tipp_szoveg)
+			_szamgomb(ch))
 		g.add_child(b)
-	_cimke(_akcio, Nyelv.t("kerekit"), 13).modulate = Color(1, 1, 1, 0.6)
-	if not OS.has_feature("mobile") and not OS.has_feature("web_android") and not OS.has_feature("web_ios"):
-		_tipp_mezo.call_deferred("grab_focus")
+
+
+func _szamgomb(ch: String) -> void:
+	var t := _tipp_mezo.text
+	if ch == "⌫":
+		t = t.left(-1)
+	elif ch == _tj():
+		if not _tj() in t:
+			t += ch
+	elif t.length() < _tipp_mezo.max_length:
+		t += ch
+	_tipp_mezo.text = t
+	_tipp_mezo.caret_column = t.length()
+	_tipp_mezo.text_changed.emit(t)
+
+
+func _tipp_ertek(t: String) -> float:
+	return Szabaly.szam_beolvas(t, _tj())
+
+
+## a beírt szám értelmezése élőben a mező alatt: „= 1 000” (kerekítve, ahogy a táblára kerül)
+func _tipp_elonezet_frissit() -> void:
+	if not is_instance_valid(_tipp_elonezet) or not is_instance_valid(_tipp_mezo):
+		return
+	var t := _tipp_mezo.text.strip_edges()
+	var v := _tipp_ertek(t)
+	if t == "":
+		_tipp_elonezet.text = " "
+	elif is_nan(v) or v <= 0.0:
+		_tipp_elonezet.text = Nyelv.t("tipp_rossz")
+	else:
+		_tipp_elonezet.text = "= " + Szabaly.szam(Szabaly.kerekit(v), _tj())
 
 
 func _tipp_kuld() -> void:
 	if not _en_lepek() or str(a["fazis"]) != "tipp":
 		return
-	var v := _tipp_szoveg.replace(",", ".").to_float()
-	if v <= 0.0:
+	var v := _tipp_ertek(_tipp_szoveg)
+	if is_nan(v) or v <= 0.0 or v > 1e12:
 		Hang.szol("kattint", 0.6)
 		return
 	_tipp_szoveg = ""
@@ -1192,6 +1251,7 @@ func _esemeny(e: Dictionary) -> void:
 			_mutat = {}
 			Hang.szol("kerdes")
 			var s := Szabaly.kerdes_szoveg(int(e["kartya"]), int(e["k"]), Nyelv.aktualis)
+			Adat.kartya_latott(int(e["kartya"]))
 			_naplo_ir(Nyelv.t("n_kerdes") % [_jnev(int(e["ki"])), s], Color.WHITE)
 			_kijelzo.queue_redraw()
 			var tw := create_tween()
@@ -1315,6 +1375,14 @@ func _ugrik(c: Control) -> void:
 
 func _var(mp: float) -> void:
 	await get_tree().create_timer(maxf(mp, 0.01)).timeout
+	while _szunetel() and is_inside_tree():
+		await get_tree().process_frame
+
+
+## helyi játékban a szünetmenü tényleg megállítja a játékot (gépek, animáció, óra);
+## online csak menü, a többiek nem várnak ránk
+func _szunetel() -> bool:
+	return is_instance_valid(_szunet_fedo) and mod == "helyi"
 
 
 func _felirat(s: String, szin: Color, ido: float) -> void:
@@ -1445,6 +1513,8 @@ func _process(delta: float) -> void:
 						_naplo_ir(Nyelv.t("n_kiesett") % h["nev"], Color("ff8a6a"))
 	if not jatek_fut or _kozep == null:
 		return
+	if _szunetel():
+		return
 	if a["nyertes"] == "":
 		a["ido"] = float(a["ido"]) + delta
 	if _anim:
@@ -1531,10 +1601,12 @@ func _vege_kepernyo() -> void:
 	else:
 		Adat.meccs_vege(a, en)
 	await _var(1.2)
+	if not jatek_fut or _kepernyo == null:
+		return
 	var f := ColorRect.new()
 	f.color = Color(0.03, 0.02, 0.1, 0.88)
 	f.set_anchors_preset(Control.PRESET_FULL_RECT)
-	add_child(f)
+	_kepernyo.add_child(f)
 	var v := _panel(f, 640)
 	_cimke(v, Nyelv.t("vege_cim"), 40, true, true)
 	var nevek: Array = ny.map(func(x): return _jnev(x))
@@ -1573,13 +1645,17 @@ func _vege_kepernyo() -> void:
 
 
 func _szunet_menu() -> void:
+	if is_instance_valid(_szunet_fedo):
+		_szunet_zar()
+		return
 	var f := ColorRect.new()
 	f.color = Color(0, 0, 0, 0.7)
 	f.set_anchors_preset(Control.PRESET_FULL_RECT)
 	add_child(f)
+	_szunet_fedo = f
 	var v := _panel(f, 420)
 	_cimke(v, Nyelv.t("szunet"), 30, true, true)
-	_gomb(v, Nyelv.t("folytat"), func(): f.queue_free())
+	_gomb(v, Nyelv.t("folytat"), _szunet_zar)
 	_gomb(v, Nyelv.t("szabaly"), func():
 		var r := ColorRect.new()
 		r.color = Color(0, 0, 0, 0.85)
@@ -1596,13 +1672,166 @@ func _szunet_menu() -> void:
 	hs.value_changed.connect(func(x): Adat.beall["hang"] = x; Adat.ment_beall())
 	_gomb(v, Nyelv.t("ment_kilep") if mod == "helyi" else Nyelv.t("kilep_jatek"), func():
 		_mentes()
-		f.queue_free()
+		_szunet_zar()
 		_fomenu())
 
 
+func _szunet_zar() -> void:
+	if is_instance_valid(_szunet_fedo):
+		_szunet_fedo.queue_free()
+	_szunet_fedo = null
+
+
 func _unhandled_key_input(e: InputEvent) -> void:
-	if e.is_pressed() and e is InputEventKey and (e as InputEventKey).keycode == KEY_ESCAPE and jatek_fut:
+	if e.is_pressed() and not e.is_echo() and e is InputEventKey and (e as InputEventKey).keycode == KEY_ESCAPE:
+		_vissza()
+
+
+func _notification(what: int) -> void:
+	if what == NOTIFICATION_WM_GO_BACK_REQUEST:
+		_vissza()
+
+
+## Esc / Android vissza gomb: játékban a szünetmenü ki-be; menüben vissza a főmenübe; a főmenüben kilépés (Android)
+func _vissza() -> void:
+	if jatek_fut:
 		_szunet_menu()
+	elif not _fomenuben:
+		_fomenu()
+	elif OS.has_feature("mobile"):
+		get_tree().quit()
+
+
+# ── Napi becslés ───────────────────────────────────────────
+
+var _napi_k: Array = []      # a mai kérdések: [[kártya, lehetőség], …]
+var _napi_datum := ""
+
+
+func _napi_menu() -> void:
+	_napi_datum = Napi.ma()
+	_napi_k = Napi.kerdesek(_napi_datum)
+	if _napi_k.is_empty():
+		_fomenu(Nyelv.t("adat_hiba"))
+		return
+	var n := Adat.napi_tippek(_napi_datum).size()
+	if n >= _napi_k.size():
+		_napi_eredmeny()
+	else:
+		_napi_kerdes(n)
+
+
+func _napi_fej(v: Control, i: int) -> void:
+	_cimke(v, Nyelv.t("napi"), 32, true, true)
+	var al := _cimke(v, (Nyelv.t("napi_n") % [i + 1, _napi_k.size()]) + "  ·  " + _napi_datum, 16)
+	al.add_theme_color_override("font_color", Rajz.HALVANY)
+	_cimke(v, Szabaly.kerdes_szoveg(int(_napi_k[i][0]), int(_napi_k[i][1]), Nyelv.aktualis), 28, true, true)
+
+
+func _napi_kerdes(i: int) -> void:
+	var v := _panel(_uj_kepernyo(), 860)
+	_napi_fej(v, i)
+	var h := HBoxContainer.new()
+	h.alignment = BoxContainer.ALIGNMENT_CENTER
+	h.add_theme_constant_override("separation", 10)
+	v.add_child(h)
+	_tipp_mezo = _tipp_mezo_uj(func(_t): pass)
+	h.add_child(_tipp_mezo)
+	var kuld := func():
+		if Adat.napi_tippek(_napi_datum).size() != i:
+			return   # már elküldte (dupla kattintás)
+		var x := _tipp_ertek(_tipp_mezo.text)
+		if is_nan(x) or x <= 0.0 or x > 1e12:
+			Hang.szol("kattint", 0.6)
+			return
+		Hang.szol("tipp")
+		Adat.napi_tipp(_napi_datum, Szabaly.kerekit(x))
+		_napi_felfed(i)
+	_tipp_mezo.text_submitted.connect(func(_s): kuld.call())
+	var ok := _gomb(h, Nyelv.t("tipp_ok"), kuld)
+	ok.custom_minimum_size = Vector2(220, 52)
+	ok.add_theme_stylebox_override("normal", _stilus(Color("1f8a52"), Rajz.ZOLD, 12))
+	_szambillentyuk(v)
+	_tipp_elonezet = _cimke(v, " ", 16)
+	_tipp_elonezet.add_theme_color_override("font_color", Rajz.ARANY)
+	_cimke(v, Nyelv.t("kerekit"), 13).modulate = Color(1, 1, 1, 0.6)
+	_gomb(v, Nyelv.t("fomenu"), _fomenu)
+	if not OS.has_feature("mobile") and not OS.has_feature("web_android") and not OS.has_feature("web_ios"):
+		_tipp_mezo.call_deferred("grab_focus")
+
+
+func _napi_felfed(i: int) -> void:
+	var v := _panel(_uj_kepernyo(), 860)
+	_napi_fej(v, i)
+	var kar := int(_napi_k[i][0])
+	var op := int(_napi_k[i][1])
+	var val := Szabaly.valasz(kar, op)
+	var tipp := float(Adat.napi_tippek(_napi_datum)[i])
+	var jel := Napi.jel(tipp, val)
+	_cimke(v, Nyelv.t("valasz_cim") + ": " + Szabaly.szam(val, _tj()), 30, true, true).add_theme_color_override("font_color", Rajz.ARANY)
+	_cimke(v, Nyelv.t("napi_tipped") % Szabaly.szam(tipp, _tj()), 22)
+	var p := _cimke(v, (Nyelv.t("telitalalat") + "  ") if jel == "🎯" else "", 26, true, true)
+	p.text += Nyelv.t("napi_pont") % Napi.pont(tipp, val)
+	p.add_theme_color_override("font_color", Napi.jel_szin(jel))
+	_cimke(v, Szabaly.indoklas(kar, op, Nyelv.aktualis), 15).add_theme_color_override("font_color", Rajz.HALVANY)
+	Hang.szol("gyozelem" if Napi.pont(tipp, val) >= 80 else "kerdes")
+	var utolso := i + 1 >= _napi_k.size()
+	_gomb(v, Nyelv.t("napi_eredmeny") if utolso else Nyelv.t("kovetkezo"), func():
+		if utolso:
+			_napi_eredmeny()
+		else:
+			_napi_kerdes(i + 1))
+
+
+func _napi_eredmeny() -> void:
+	var tippek := Adat.napi_tippek(_napi_datum)
+	var valaszok: Array = _napi_k.map(func(q): return Szabaly.valasz(int(q[0]), int(q[1])))
+	var ossz := 0
+	for i in _napi_k.size():
+		ossz += Napi.pont(float(tippek[i]), float(valaszok[i]))
+	Adat.napi_lezar(_napi_datum, ossz)
+	var v := _panel(_uj_kepernyo(), 860)
+	_cimke(v, Nyelv.t("napi") + "  ·  " + _napi_datum, 30, true, true)
+	_cimke(v, Nyelv.t("napi_ossz") % [ossz, Napi.KERDES_DB * Napi.MAX_PONT], 34, true, true).add_theme_color_override("font_color", Rajz.ARANY)
+	var sor := HBoxContainer.new()
+	sor.alignment = BoxContainer.ALIGNMENT_CENTER
+	sor.add_theme_constant_override("separation", 8)
+	v.add_child(sor)
+	var g := GridContainer.new()
+	g.columns = 4
+	g.add_theme_constant_override("h_separation", 18)
+	for i in _napi_k.size():
+		var jel := Napi.jel(float(tippek[i]), float(valaszok[i]))
+		var kocka := ColorRect.new()
+		kocka.custom_minimum_size = Vector2(40, 40)
+		kocka.color = Napi.jel_szin(jel)
+		sor.add_child(kocka)
+		var kerdes := _cimke(g, Szabaly.alany_nev(int(_napi_k[i][0]), int(_napi_k[i][1]), Nyelv.aktualis), 16, false)
+		kerdes.tooltip_text = Szabaly.kerdes_szoveg(int(_napi_k[i][0]), int(_napi_k[i][1]), Nyelv.aktualis)
+		kerdes.mouse_filter = Control.MOUSE_FILTER_PASS
+		_cimke(g, Nyelv.t("napi_tipped") % Szabaly.szam(float(tippek[i]), _tj()), 16, false)
+		_cimke(g, Nyelv.t("valasz_cim") + ": " + Szabaly.szam(float(valaszok[i]), _tj()), 16, false)
+		_cimke(g, Nyelv.t("napi_pont") % Napi.pont(float(tippek[i]), float(valaszok[i])), 16, false).add_theme_color_override("font_color", jel_szin_vilagos(jel))
+	var gk := CenterContainer.new()
+	gk.add_child(g)
+	v.add_child(gk)
+	var napi := Adat.napi
+	_cimke(v, (Nyelv.t("napi_sorozat") % int(napi["sorozat"])) + "   ·   " + (Nyelv.t("napi_legjobb") % int(napi["legjobb"])), 20)
+	_cimke(v, Nyelv.t("napi_holnap"), 15).add_theme_color_override("font_color", Rajz.HALVANY)
+	var h := HBoxContainer.new()
+	h.alignment = BoxContainer.ALIGNMENT_CENTER
+	h.add_theme_constant_override("separation", 14)
+	v.add_child(h)
+	var masol: Button
+	masol = _gomb(h, Nyelv.t("napi_masol"), func():
+		DisplayServer.clipboard_set(Napi.megosztas(_napi_datum, tippek, valaszok, int(napi["sorozat"]), Nyelv.aktualis))
+		masol.text = Nyelv.t("napi_masolva"))
+	masol.custom_minimum_size.x = 260
+	_gomb(h, Nyelv.t("fomenu"), _fomenu).custom_minimum_size.x = 200
+
+
+static func jel_szin_vilagos(jel: String) -> Color:
+	return Napi.jel_szin(jel).lightened(0.25)
 
 
 # ── Fejlesztői segédek ─────────────────────────────────────
