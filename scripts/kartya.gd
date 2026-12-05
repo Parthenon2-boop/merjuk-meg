@@ -10,7 +10,7 @@ const TURKIZ_S := Color("1f7564")
 const KERET := Color("1c2321")
 const LAP := Color("fbfbf8")
 const MENTA := Color("dcefe7")
-const SOR_M := 33.0
+const FEJ_M := 104.0           # a türkiz fejsáv magassága
 
 var kartya := 0
 var volt: Array = []          # már feltett kérdések (áthúzva)
@@ -24,13 +24,18 @@ func _init() -> void:
 	mouse_exited.connect(func(): _folotte = -1; queue_redraw())
 
 
+## a fehér lap: a fejsáv alatt, körben keskeny sötét kerettel, alul hely az ikonnak
 func _lap() -> Rect2:
-	return Rect2(Vector2(84, 92), Vector2(size.x - 110, size.y - 118))
+	return Rect2(Vector2(14, FEJ_M + 6), Vector2(size.x - 28, size.y - FEJ_M - 54))
+
+
+func _sor_m() -> float:
+	return (_lap().size.y - 12) / 8.0
 
 
 func _sor(k: int) -> Rect2:
 	var l := _lap()
-	return Rect2(Vector2(l.position.x - 30, l.position.y + 8 + k * SOR_M), Vector2(l.size.x + 26, SOR_M))
+	return Rect2(Vector2(l.position.x, l.position.y + 6 + k * _sor_m()), Vector2(l.size.x, _sor_m()))
 
 
 func _sor_alatt(p: Vector2) -> int:
@@ -59,62 +64,84 @@ func _gui_input(e: InputEvent) -> void:
 func _draw() -> void:
 	Rajz.betuk()
 	var r := Rect2(Vector2.ZERO, size)
+	var sm := _sor_m()
 	# árnyék és sötét keret
 	var sb := StyleBoxFlat.new()
 	sb.bg_color = KERET
-	sb.set_corner_radius_all(22)
+	sb.set_corner_radius_all(20)
+	sb.border_color = Color(TURKIZ, 0.55)
+	sb.set_border_width_all(2)
 	sb.shadow_color = Color(0, 0, 0, 0.5)
-	sb.shadow_size = 14
-	sb.shadow_offset = Vector2(4, 6)
+	sb.shadow_size = 16
+	sb.shadow_offset = Vector2(4, 8)
 	draw_style_box(sb, r)
-	# türkiz fejsáv
+	# türkiz fejsáv, két sorban: „HÁNY SZEMÉLYAUTÓ” / „NEHÉZ ____?”
 	var fej := StyleBoxFlat.new()
 	fej.bg_color = TURKIZ
-	fej.corner_radius_top_left = 22
-	fej.corner_radius_top_right = 22
-	draw_style_box(fej, Rect2(0, 0, size.x, 84))
+	fej.corner_radius_top_left = 20
+	fej.corner_radius_top_right = 20
+	draw_style_box(fej, Rect2(0, 0, size.x, FEJ_M))
+	draw_rect(Rect2(0, FEJ_M - 6, size.x, 6), TURKIZ_S)
 	var ny := Nyelv.aktualis
-	var cim := Szabaly.kartya_fej(kartya, ny).trim_suffix("…").to_upper() + " ____?"
-	var m := 30
-	while m > 18 and Rajz.fekete_betu.get_string_size(cim, HORIZONTAL_ALIGNMENT_LEFT, -1, m).x > size.x - 52:
+	var c: Dictionary = Szabaly.adat()["kartyak"][kartya]
+	var e: Dictionary = Szabaly.adat()["egysegek"][c["e"]]
+	var sor1: String
+	var sor2: String
+	if ny == "hu":
+		sor1 = ("Hány " + str(e["hu"])).to_upper()
+		sor2 = (str(Szabaly.DIM_HU[c["d"]]) + " ____?").to_upper()
+	else:
+		sor1 = ("How many " + str(e["en"])).to_upper()
+		sor2 = (str(Szabaly.DIM_EN[c["d"]]) + " is ____?").to_upper()
+	var m := 28
+	while m > 15 and maxf(Rajz.fekete_betu.get_string_size(sor1, HORIZONTAL_ALIGNMENT_LEFT, -1, m).x,
+			Rajz.fekete_betu.get_string_size(sor2, HORIZONTAL_ALIGNMENT_LEFT, -1, m).x) > size.x - 36:
 		m -= 1
-	Rajz.korvonalas(self, Vector2(26, 42 + m * 0.36), cim, m, Color.WHITE, size.x - 40, HORIZONTAL_ALIGNMENT_LEFT,
-		Rajz.fekete_betu, 0)
-	# a lap: menta szegély a bal oldalon, fehér belső
+	Rajz.korvonalas(self, Vector2(18, FEJ_M * 0.5 - 6), sor1, m, Color.WHITE, size.x - 36, HORIZONTAL_ALIGNMENT_CENTER, Rajz.fekete_betu, 0)
+	Rajz.korvonalas(self, Vector2(18, FEJ_M * 0.5 - 6 + m * 1.15), sor2, m, Color(1, 1, 1, 0.92), size.x - 36, HORIZONTAL_ALIGNMENT_CENTER, Rajz.fekete_betu, 0)
+	# a fehér lap lekerekítve
 	var l := _lap()
-	draw_rect(Rect2(l.position.x - 36, l.position.y - 8, l.size.x + 44, l.size.y + 8), MENTA)
-	draw_rect(l, LAP)
-	draw_line(Vector2(l.position.x - 10, l.position.y), Vector2(l.position.x - 10, l.end.y), TURKIZ, 3.0)
+	var lsb := StyleBoxFlat.new()
+	lsb.bg_color = LAP
+	lsb.set_corner_radius_all(12)
+	draw_style_box(lsb, l)
 	# sorok
 	for k in 8:
 		var sr := _sor(k)
 		var elhasznalt: bool = k in volt
+		if k % 2 == 1:
+			draw_rect(Rect2(sr.position.x + 6, sr.position.y + 1, sr.size.x - 12, sm - 2), Color(MENTA, 0.55))
 		if k == jelolt:
-			draw_rect(Rect2(l.position.x, sr.position.y + 2, l.size.x, SOR_M - 4), Color(TURKIZ, 0.22))
+			draw_rect(Rect2(sr.position.x + 6, sr.position.y + 1, sr.size.x - 12, sm - 2), Color(TURKIZ, 0.25))
 		elif k == _folotte:
-			draw_rect(Rect2(l.position.x, sr.position.y + 2, l.size.x, SOR_M - 4), Color(TURKIZ, 0.12))
+			draw_rect(Rect2(sr.position.x + 6, sr.position.y + 1, sr.size.x - 12, sm - 2), Color(TURKIZ, 0.14))
 		# háromszög a sorszámmal
-		var cy := sr.position.y + SOR_M / 2
-		var x0 := sr.position.x
-		var tri := PackedVector2Array([Vector2(x0, cy - 15), Vector2(x0 + 30, cy), Vector2(x0, cy + 15)])
+		var cy := sr.position.y + sm / 2
+		var x0 := sr.position.x + 8
+		var fel := minf(14.0, sm * 0.42)
+		var tri := PackedVector2Array([Vector2(x0, cy - fel), Vector2(x0 + fel * 1.9, cy), Vector2(x0, cy + fel)])
 		draw_colored_polygon(tri, TURKIZ if not elhasznalt else Color(TURKIZ, 0.35))
-		Rajz.szoveg(self, Vector2(x0 + 2, cy + 6), str(k + 1), 15, Color.WHITE, 14, HORIZONTAL_ALIGNMENT_CENTER, Rajz.fekete_betu)
+		Rajz.szoveg(self, Vector2(x0 + 1, cy + 5), str(k + 1), 13, Color.WHITE, fel * 1.1, HORIZONTAL_ALIGNMENT_CENTER, Rajz.fekete_betu)
 		var nev := Szabaly.alany_nev(kartya, k, ny)
-		var tm := 21
-		while tm > 14 and Rajz.vastag_betu.get_string_size(nev, HORIZONTAL_ALIGNMENT_LEFT, -1, tm).x > l.size.x - 30:
+		var hely := sr.size.x - fel * 1.9 - 30
+		var tm := 19
+		while tm > 12 and Rajz.vastag_betu.get_string_size(nev, HORIZONTAL_ALIGNMENT_LEFT, -1, tm).x > hely:
 			tm -= 1
 		var szin := Color("1d2422") if not elhasznalt else Color(0.4, 0.42, 0.42, 0.6)
-		Rajz.szoveg(self, Vector2(x0 + 42, cy + tm * 0.36), nev, tm, szin, l.size.x - 20, HORIZONTAL_ALIGNMENT_LEFT, Rajz.vastag_betu)
+		var tx := x0 + fel * 1.9 + 10
+		Rajz.szoveg(self, Vector2(tx, cy + tm * 0.36), nev, tm, szin, hely, HORIZONTAL_ALIGNMENT_LEFT, Rajz.vastag_betu)
 		if elhasznalt:
-			var w := Rajz.vastag_betu.get_string_size(nev, HORIZONTAL_ALIGNMENT_LEFT, -1, tm).x
-			draw_line(Vector2(x0 + 40, cy), Vector2(x0 + 46 + w, cy), Color(0.5, 0.2, 0.2, 0.8), 2.0)
-	# dimenzió ikonja a bal alsó sarokban, türkiz négyzetben
-	var c: Dictionary = Szabaly.adat()["kartyak"][kartya]
-	var ir := Rect2(Vector2(9, size.y - 72), Vector2(34, 34))
-	draw_rect(ir, TURKIZ)
+			var w := minf(Rajz.vastag_betu.get_string_size(nev, HORIZONTAL_ALIGNMENT_LEFT, -1, tm).x, hely)
+			draw_line(Vector2(tx - 2, cy), Vector2(tx + 4 + w, cy), Color(0.5, 0.2, 0.2, 0.8), 2.0)
+	# lent: a dimenzió ikonja türkiz négyzetben, mellette a kártyaszám
+	var ir := Rect2(Vector2(16, size.y - 42), Vector2(30, 30))
+	var isb := StyleBoxFlat.new()
+	isb.bg_color = TURKIZ
+	isb.set_corner_radius_all(6)
+	draw_style_box(isb, ir)
 	_ikon(str(c["d"]), ir.get_center())
-	# kártyaszám
-	Rajz.szoveg(self, Vector2(size.x - 70, size.y - 8), str(kartya + 1), 14, Color(1, 1, 1, 0.45), 52,
+	Rajz.szoveg(self, Vector2(56, size.y - 21), "MÉRJÜK MEG!", 13, Color(1, 1, 1, 0.35), -1, HORIZONTAL_ALIGNMENT_LEFT, Rajz.fekete_betu)
+	Rajz.szoveg(self, Vector2(size.x - 70, size.y - 21), "#%d" % (kartya + 1), 14, Color(1, 1, 1, 0.45), 54,
 		HORIZONTAL_ALIGNMENT_RIGHT, Rajz.vastag_betu)
 
 

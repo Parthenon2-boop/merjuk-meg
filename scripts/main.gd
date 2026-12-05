@@ -1027,8 +1027,8 @@ func _lehetosegek() -> void:
 	k.kartya = int(a["kartya"])
 	k.volt = a["volt"].map(func(x): return int(x))
 	k.kattinthato = _en_lepek()
-	k.size = Vector2(600, 396)
-	k.position = Vector2(328, -124)
+	k.size = Vector2(320, 404)
+	k.position = Vector2(468, -128)
 	k.valasztva.connect(func(x):
 		Hang.szol("kattint")
 		_lepes_kuld({"t": "valaszt", "k": x}))
